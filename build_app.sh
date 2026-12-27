@@ -3,6 +3,8 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/PPTNDI-Mac.app"
+VERSION="$(tr -d '[:space:]' < VERSION)"
+echo "==> 版本 $VERSION"
 rm -rf "$APP" build/obj
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources" build/obj
 
@@ -34,13 +36,15 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
   <key>CFBundleIdentifier</key><string>local.pptndi.mac</string>
   <key>CFBundleExecutable</key><string>PPTNDI-Mac</string>
   <key>CFBundlePackageType</key><string>APPL</string>
-  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundleShortVersionString</key><string>__VERSION__</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>
   <key>NSHighResolutionCapable</key><true/>
 </dict>
 </plist>
 EOF
+
+sed -i '' "s/__VERSION__/${VERSION}/g" "$APP/Contents/Info.plist"
 
 codesign --force --deep --sign - "$APP" 2>/dev/null || true
 echo "==> 完成：$APP"

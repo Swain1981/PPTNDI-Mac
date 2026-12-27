@@ -102,7 +102,8 @@ static NSColor *UIAccentBlue(void) {
                                                              NSWindowStyleMaskMiniaturizable | NSWindowStyleMaskResizable)
                                                     backing:NSBackingStoreBuffered defer:NO];
     self.window.controller = self;
-    self.window.title = @"PPT-NDI Mac";
+    NSString *ver = [[NSBundle mainBundle] objectForInfoDictionaryKey:@"CFBundleShortVersionString"] ?: @"0.2.0";
+    self.window.title = [NSString stringWithFormat:@"PPT-NDI Mac  v%@", ver];
     self.window.minSize = NSMakeSize(860, 600);
     self.window.appearance = [NSAppearance appearanceNamed:NSAppearanceNameDarkAqua];
     [self.window center];
