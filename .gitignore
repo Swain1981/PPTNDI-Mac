@@ -1,0 +1,12 @@
+# Build artifacts
+build/
+
+# NDI SDK / Runtime binary (subject to Vizrt NDI SDK License Agreement;
+# run ./setup_ndi.sh to fetch the official NDI Runtime for Mac locally)
+vendor/libndi.dylib
+
+# macOS
+.DS_Store
+*.swp
+.AppleDouble
+.LSOverride
