@@ -25,6 +25,7 @@ lipo -create -output "$APP/Contents/MacOS/PPTNDI-Mac" \
   build/PPTNDI-Mac-arm64 build/PPTNDI-Mac-x86_64
 cp vendor/libndi.dylib "$APP/Contents/Frameworks/libndi.dylib"
 cp vendor/libndi_licenses.txt "$APP/Contents/Resources/libndi_licenses.txt"
+cp resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
 cat > "$APP/Contents/Info.plist" <<'EOF'
 <?xml version="1.0" encoding="UTF-8"?>
@@ -36,6 +37,8 @@ cat > "$APP/Contents/Info.plist" <<'EOF'
   <key>CFBundleIdentifier</key><string>local.pptndi.mac</string>
   <key>CFBundleExecutable</key><string>PPTNDI-Mac</string>
   <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleIconFile</key><string>AppIcon</string>
+  <key>CFBundleIconName</key><string>AppIcon</string>
   <key>CFBundleShortVersionString</key><string>__VERSION__</string>
   <key>CFBundleVersion</key><string>1</string>
   <key>LSMinimumSystemVersion</key><string>12.0</string>

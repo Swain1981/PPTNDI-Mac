@@ -72,8 +72,9 @@ python3 tools/generate_test_pptx.py ~/Downloads/PPTNDI_Test_10Slides.pptx
 | `Sources/CNDI/ndi_bridge.c` | `dlopen` / `dlsym` 动态加载 `libndi.dylib`，封装 NDIlib C ABI |
 | `Sources/CNDI/include/ndi_min.h` | 最小 NDIlib 结构体定义 |
 | `setup_ndi.sh` | 从官方 NDI Runtime pkg 提取 universal `libndi.dylib` |
-| `build_app.sh` | 分别编译 arm64 / x86_64 并 `lipo` 合并，生成 `build/PPTNDI-Mac.app` |
-| `tools/` | 测试工具：渲染测试、NDI 发现冒烟测试、10 帧预览导出、测试稿生成 |
+| `build_app.sh` | 分别编译 arm64 / x86_64 并 `lipo` 合并，生成 `build/PPTNDI-Mac.app`（含应用图标） |
+| `resources/AppIcon.icns` | 应用图标（由 `tools/make_icns.sh` 从 PNG 生成） |
+| `tools/` | 测试工具与图标生成脚本：渲染测试、NDI 发现冒烟测试、10 帧预览导出、测试稿生成、`make_icns.sh` |
 | `docs/` | 界面与渲染截图 |
 | `VERSION` / `CHANGELOG.md` | 版本信息与变更记录 |
 
