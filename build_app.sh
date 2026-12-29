@@ -9,7 +9,7 @@ rm -rf "$APP" build/obj
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Frameworks" "$APP/Contents/Resources" build/obj
 
 SOURCES=(Sources/App/*.m Sources/CNDI/ndi_bridge.c)
-FRAMEWORKS=(-framework AppKit -framework Foundation)
+FRAMEWORKS=(-framework AppKit -framework Foundation -framework UniformTypeIdentifiers -framework CoreImage)
 
 build_arch() {
   local arch="$1"
